@@ -6,6 +6,7 @@ import random;
 form1 = tk.Tk(); 
 form1.title("Справедливая расправа"); 
 form1.geometry("1000x1000"); 
+form1.configure(bg="#000000"); 
 
 # Да! аннотация типов! Нет! Это дело принципа!
 image_path: str | None = None; 
@@ -15,14 +16,13 @@ max_hp: int = 100;
 hp: int = max_hp; 
 hits: int = 0; 
  
-hp_label = tk.Label(form1, text="HP: 100", font=("Impact", 16)); 
-hp_label.pack(pady=5);
+hp_label = tk.Label(form1, text="HP: 100", font=("Impact", 40), bg="#000000", fg="#9e0101",);  
+hp_label.pack(pady=10); 
 
-hits_label = tk.Label(form1, text="УДАРОВ: 0", font=("Impact", 12)); 
+hits_label = tk.Label(form1, text="УДАРОВ: 0", font=("Impact", 35), bg="#000000", fg="#9e0101",);  
 hits_label.pack(); 
 
-enemy_placeholder = tk.Label(form1, text="ЯВИ НЕПРИЯТЕЛЯ 👇", font=("Impact", 14)); 
-enemy_placeholder.pack(pady=20); 
+enemy_placeholder = tk.Label(form1, text="ЯВИ НЕПРИЯТЕЛЯ 👇", font=("Impact", 36), bg="#000000", fg="#9e0101",);  
  
 def update_ui():
     hp_label.config(text=f"HP: {max(hp, 0)}"); 
@@ -33,7 +33,7 @@ def hit(event=None):
     assert enemy_label is not None; 
     if hp <= 0:
         return; 
-    hp -= random.randint(5, 20); 
+    hp -= random.randint(1, 10); 
     hits += 1; 
     update_ui(); 
 
@@ -43,7 +43,7 @@ def hit(event=None):
     form1.after(80, lambda: label.config(bg=bg)); 
 
     if hp <= 0:
-        enemy_label.config(text="💀", image="", font=("Impact", 80)); 
+        enemy_label.config(text="💀", image="", font=("Impact", 80), bg="#000000", fg="#e5cf27",);  
         messagebox.showinfo("МЕРТВ", random.choice(
             ["ОТЧИСЛЕН", "БЕЗ МЕХА", "ВАЙБКОДЕР", "ЖАЛЕЕТ О СКАЗАННОМ", "ПРОГРАММИСТ НА ПИТОНЕ"])); 
 
@@ -73,7 +73,7 @@ def load_image():
 
     try:
         img = Image.open(path); 
-        img.thumbnail((300, 300)); 
+        img.thumbnail((800, 800)); 
         enemy_img = ImageTk.PhotoImage(img); 
     except Exception as e:
         messagebox.showerror("Ошибка", f"Не открылось:\n{e}"); 
@@ -92,7 +92,6 @@ def load_image():
     enemy_label.bind("<Button-1>", hit); 
     update_ui(); 
  
-tk.Button(form1, text="ЯВИТЬ НЕПРИЯТЕЛЯ", command=load_image).pack(pady=5); 
-tk.Button(form1, text="ПОВТОРИТЬ ЭКЗЕКУЦИЮ", command=reset).pack(pady=5); 
-
+tk.Button(form1, text="ЯВИТЬ НЕПРИЯТЕЛЯ", command=load_image, bg="#8b0000", fg="yellow", activebackground="#ff0000", activeforeground="yellow",).pack(pady=10); 
+tk.Button(form1, text="ПОВТОРИТЬ ЭКЗЕКУЦИЮ", command=reset, bg="#8b0000", fg="yellow", activebackground="#ff0000", activeforeground="yellow",).pack(pady=10); 
 form1.mainloop(); 
